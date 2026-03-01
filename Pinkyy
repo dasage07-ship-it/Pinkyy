@@ -1,0 +1,1034 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIÈRE — Маркетплейс</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #f2a7b8;
+    --rose-deep: #e8799a;
+    --rose-pale: #fce8ee;
+    --rose-muted: #f7d0da;
+    --nude: #f9f0f2;
+    --charcoal: #2a1f24;
+    --gray: #8a7880;
+    --white: #ffffff;
+    --border: #f0d5dc;
+    --success: #c8a8b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--nude);
+    color: var(--charcoal);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 48px;
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; max-width: 1400px; margin: 0 auto;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; letter-spacing: 6px;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .logo span { color: var(--rose-deep); }
+
+  nav { display: flex; gap: 32px; }
+  nav a {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray); text-decoration: none; transition: color .2s;
+  }
+  nav a:hover, nav a.active { color: var(--charcoal); }
+
+  .header-actions { display: flex; align-items: center; gap: 20px; }
+  .cart-btn {
+    position: relative; background: none; border: none; cursor: pointer;
+    font-size: 18px; color: var(--charcoal);
+  }
+  .cart-count {
+    position: absolute; top: -6px; right: -8px;
+    background: var(--rose-deep); color: white;
+    font-size: 9px; width: 16px; height: 16px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary {
+    background: var(--charcoal); color: white;
+    border: none; padding: 10px 22px; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: background .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: var(--rose-deep); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--rose-pale) 0%, var(--rose-muted) 100%);
+    padding: 80px 48px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 40%, rgba(242,167,184,.3) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--rose-deep); margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 300; line-height: 1;
+    color: var(--charcoal); margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--rose-deep); }
+  .hero p {
+    font-size: 15px; color: var(--gray); max-width: 480px;
+    margin: 0 auto 36px; line-height: 1.7;
+  }
+  .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .tag {
+    background: white; border: 1px solid var(--border);
+    padding: 6px 16px; font-size: 11px; letter-spacing: 1px;
+    color: var(--gray); border-radius: 20px;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    background: white; border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+  }
+  .filter-inner {
+    display: flex; align-items: center; gap: 0;
+    max-width: 1400px; margin: 0 auto;
+    overflow-x: auto;
+  }
+  .filter-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    padding: 16px 24px; font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gray);
+    cursor: pointer; white-space: nowrap; transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover { color: var(--charcoal); }
+  .filter-btn.active {
+    color: var(--rose-deep);
+    border-bottom-color: var(--rose-deep);
+  }
+  .filter-right {
+    margin-left: auto; display: flex; align-items: center; gap: 16px;
+    padding: 12px 0;
+  }
+  .sort-select {
+    background: none; border: 1px solid var(--border);
+    padding: 7px 12px; font-size: 11px; letter-spacing: 1px;
+    color: var(--gray); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; outline: none;
+  }
+
+  /* ── GRID ── */
+  .main-container {
+    max-width: 1400px; margin: 0 auto; padding: 48px;
+  }
+  .section-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300;
+  }
+  .section-count { font-size: 12px; color: var(--gray); letter-spacing: 1px; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  /* ── PRODUCT CARD ── */
+  .product-card {
+    background: white;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(232,121,154,.12);
+  }
+
+  .card-badge {
+    position: absolute; top: 16px; left: 16px; z-index: 2;
+    background: var(--rose-deep); color: white;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 10px;
+  }
+  .card-badge.new { background: var(--charcoal); }
+  .card-badge.hot { background: #c47a8a; }
+
+  .card-image {
+    height: 260px; position: relative; overflow: hidden;
+    background: var(--rose-pale);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .card-image .product-emoji {
+    font-size: 72px; transition: transform .3s;
+  }
+  .product-card:hover .product-emoji { transform: scale(1.1); }
+
+  .card-actions {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: white; padding: 12px 16px;
+    transform: translateY(100%); transition: transform .3s;
+    display: flex; gap: 8px;
+  }
+  .product-card:hover .card-actions { transform: translateY(0); }
+  .action-btn {
+    flex: 1; background: none; border: 1px solid var(--border);
+    padding: 8px; font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--charcoal);
+    cursor: pointer; transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .action-btn:hover { background: var(--charcoal); color: white; border-color: var(--charcoal); }
+  .action-btn.primary { background: var(--charcoal); color: white; border-color: var(--charcoal); }
+  .action-btn.primary:hover { background: var(--rose-deep); border-color: var(--rose-deep); }
+
+  .card-body { padding: 20px; }
+  .card-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+  .card-category {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--rose-deep);
+  }
+  .card-rating { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--gray); }
+  .stars { color: var(--rose-deep); letter-spacing: -1px; }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .card-desc {
+    font-size: 12px; color: var(--gray); line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  /* ── PRICE ROW ── */
+  .price-row {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px;
+  }
+  .price-full {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; color: var(--charcoal);
+  }
+  .price-old {
+    font-size: 14px; color: var(--gray); text-decoration: line-through;
+  }
+  .price-unit { font-size: 11px; color: var(--gray); }
+
+  /* ── FRACTION PANEL ── */
+  .fraction-panel {
+    background: var(--nude);
+    border: 1px solid var(--border);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .fraction-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px;
+  }
+  .fraction-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray);
+  }
+  .fraction-badge {
+    font-size: 10px; color: var(--rose-deep);
+    background: var(--rose-pale); padding: 2px 8px; border-radius: 10px;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    height: 6px; background: var(--border);
+    border-radius: 3px; overflow: hidden; margin-bottom: 10px;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--rose) 0%, var(--rose-deep) 100%);
+    transition: width .6s ease;
+  }
+  .progress-labels {
+    display: flex; justify-content: space-between; font-size: 10px;
+    color: var(--gray); margin-bottom: 12px;
+  }
+  .progress-labels strong { color: var(--charcoal); }
+
+  /* Fraction input */
+  .fraction-input-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+  }
+  .frac-field { display: flex; flex-direction: column; gap: 4px; }
+  .frac-field label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); }
+  .frac-field input, .frac-field select {
+    background: white; border: 1px solid var(--border);
+    padding: 8px 10px; font-size: 13px; color: var(--charcoal);
+    outline: none; font-family: 'DM Sans', sans-serif;
+    transition: border-color .2s;
+  }
+  .frac-field input:focus, .frac-field select:focus {
+    border-color: var(--rose-deep);
+  }
+
+  .fraction-preview {
+    background: white; border: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .preview-item { text-align: center; }
+  .preview-item .val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400; color: var(--charcoal);
+    display: block;
+  }
+  .preview-item .lbl { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); }
+  .preview-divider { width: 1px; background: var(--border); height: 30px; }
+
+  /* ── ADD TO CART BUTTON ── */
+  .add-cart-btn {
+    width: 100%; background: var(--charcoal); color: white;
+    border: none; padding: 14px; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; cursor: pointer; transition: background .2s;
+    font-family: 'DM Sans', sans-serif; margin-bottom: 10px;
+  }
+  .add-cart-btn:hover { background: var(--rose-deep); }
+  .add-cart-btn:active { transform: scale(.99); }
+
+  .card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  .seller-info { display: flex; align-items: center; gap: 8px; }
+  .seller-avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--rose-muted);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+  .seller-name { font-size: 11px; color: var(--gray); }
+  .wishlist-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 16px; color: var(--gray); transition: color .2s;
+  }
+  .wishlist-btn:hover, .wishlist-btn.active { color: var(--rose-deep); }
+
+  /* ── CART SIDEBAR ── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(42,31,36,.4);
+    z-index: 200; opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-sidebar {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 400px;
+    background: white; z-index: 201;
+    transform: translateX(100%); transition: transform .35s ease;
+    display: flex; flex-direction: column;
+  }
+  .cart-overlay.open .cart-sidebar { transform: translateX(0); }
+
+  .cart-header {
+    padding: 24px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cart-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300;
+  }
+  .close-btn {
+    background: none; border: none; font-size: 22px; cursor: pointer;
+    color: var(--gray);
+  }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 24px; }
+  .cart-empty {
+    text-align: center; padding: 60px 0; color: var(--gray);
+  }
+  .cart-empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .cart-empty p { font-size: 13px; }
+
+  .cart-item {
+    display: flex; gap: 14px; padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    animation: slideIn .3s ease;
+  }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } }
+
+  .cart-item-img {
+    width: 60px; height: 60px; background: var(--rose-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 14px; margin-bottom: 4px; }
+  .cart-item-fraction { font-size: 11px; color: var(--rose-deep); margin-bottom: 4px; }
+  .cart-item-price {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px;
+  }
+  .cart-item-remove {
+    background: none; border: none; cursor: pointer;
+    color: var(--gray); font-size: 14px; align-self: flex-start;
+  }
+
+  .cart-footer { padding: 24px; border-top: 1px solid var(--border); }
+  .cart-total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .cart-total-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); }
+  .cart-total-price {
+    font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300;
+  }
+  .checkout-btn {
+    width: 100%; background: var(--charcoal); color: white;
+    border: none; padding: 16px; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; cursor: pointer; transition: background .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .checkout-btn:hover { background: var(--rose-deep); }
+
+  /* ── NOTIFICATION TOAST ── */
+  .toast {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--charcoal); color: white;
+    padding: 14px 28px; font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase; z-index: 300;
+    transition: transform .4s ease;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast-dot { width: 6px; height: 6px; background: var(--rose); border-radius: 50%; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(42,31,36,.5);
+    z-index: 300; display: none; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; max-width: 860px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    animation: fadeUp .3s ease;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } }
+  .modal-close {
+    position: absolute; top: 20px; right: 24px;
+    background: none; border: none; font-size: 24px;
+    cursor: pointer; color: var(--gray); z-index: 1;
+  }
+  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .modal-image {
+    height: 480px; background: var(--rose-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 110px;
+  }
+  .modal-info { padding: 40px; position: relative; overflow-y: auto; }
+  .modal-category {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--rose-deep); margin-bottom: 12px;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300; margin-bottom: 10px; line-height: 1.1;
+  }
+  .modal-desc { font-size: 13px; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border); margin: 32px 0;
+    border: 1px solid var(--border);
+  }
+  .stat-box {
+    background: white; padding: 16px 12px; text-align: center;
+  }
+  .stat-box .val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; color: var(--charcoal); display: block;
+  }
+  .stat-box .lbl {
+    font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: rgba(255,255,255,.5);
+    padding: 48px; margin-top: 80px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; letter-spacing: 8px;
+    color: white; margin-bottom: 8px;
+  }
+  footer p { font-size: 11px; letter-spacing: 1px; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--nude); }
+  ::-webkit-scrollbar-thumb { background: var(--rose-muted); }
+
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    nav { display: none; }
+    .main-container { padding: 24px 20px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .modal-grid { grid-template-columns: 1fr; }
+    .modal-image { height: 240px; font-size: 72px; }
+    .cart-sidebar { width: 100%; }
+    .hero { padding: 48px 20px; }
+    .filter-bar { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">LUM<span>I</span>ÈRE</a>
+    <nav>
+      <a href="#" class="active">Каталог</a>
+      <a href="#">Избранное</a>
+      <a href="#">О нас</a>
+      <a href="#">Продавцам</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛍
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="btn-primary">Войти</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Новый способ покупать</p>
+  <h1>Владей<br><em>частями</em></h1>
+  <p>Приобретайте долю любого товара — от украшений до предметов искусства. Гибко, прозрачно, доступно.</p>
+  <div class="hero-tags">
+    <span class="tag">Дольное владение</span>
+    <span class="tag">Прозрачные пропорции</span>
+    <span class="tag">Мгновенная ликвидность</span>
+    <span class="tag">Безопасные сделки</span>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">Все товары</button>
+    <button class="filter-btn" onclick="filterProducts('art', this)">Искусство</button>
+    <button class="filter-btn" onclick="filterProducts('jewelry', this)">Украшения</button>
+    <button class="filter-btn" onclick="filterProducts('luxury', this)">Люксовые вещи</button>
+    <button class="filter-btn" onclick="filterProducts('realty', this)">Недвижимость</button>
+    <button class="filter-btn" onclick="filterProducts('wine', this)">Вино</button>
+    <div class="filter-right">
+      <select class="sort-select" onchange="sortProducts(this.value)">
+        <option value="default">Сортировка</option>
+        <option value="price-asc">Цена ↑</option>
+        <option value="price-desc">Цена ↓</option>
+        <option value="available">Доля свободна</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main-container">
+  <div class="section-header">
+    <h2 class="section-title">Предложения</h2>
+    <span class="section-count" id="prod-count">6 позиций</span>
+  </div>
+  <div class="products-grid" id="products-grid">
+    <!-- injected by JS -->
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LUMIÈRE</div>
+  <p>© 2024 — Маркетплейс долевого владения</p>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cart-overlay" onclick="handleOverlayClick(event)">
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <span class="cart-title">Корзина</span>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🌸</div>
+        <p>Корзина пуста</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Итого</span>
+        <span class="cart-total-price" id="cart-total">₽ 0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleModalClick(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-grid">
+      <div class="modal-image" id="modal-img"></div>
+      <div class="modal-info" id="modal-info"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-dot"></span>
+  <span id="toast-msg">Добавлено в корзину</span>
+</div>
+
+<script>
+  // ── DATA ──
+  const products = [
+    {
+      id: 1, category: 'art',
+      emoji: '🎨', badge: 'hot', badgeLabel: 'Хит',
+      name: 'Абстракция №7', brand: 'Арт-дом Rosé',
+      desc: 'Авторская масляная живопись, холст 120×90 см. Единственный экземпляр.',
+      price: 480000, currency: '₽',
+      sold: 65, total: 100,
+      rating: 4.8, reviews: 24,
+      seller: { name: 'Art Rosé', avatar: '🌹' },
+      wishlist: false,
+    },
+    {
+      id: 2, category: 'jewelry',
+      emoji: '💎', badge: 'new', badgeLabel: 'Новинка',
+      name: 'Колье «Первый снег»', brand: 'Bijoux Lumière',
+      desc: 'Колье из белого золота 18К с бриллиантами 1.2 карата. Сертифицировано GIA.',
+      price: 320000, currency: '₽',
+      sold: 40, total: 100,
+      rating: 5.0, reviews: 7,
+      seller: { name: 'Bijoux LM', avatar: '✨' },
+      wishlist: false,
+    },
+    {
+      id: 3, category: 'luxury',
+      emoji: '👜', badge: null,
+      name: 'Birkin 25 Rose Sakura', brand: 'Hermès',
+      desc: 'Ограниченный выпуск. Кожа Togo, розово-лепестковый оттенок. Год 2023.',
+      price: 1250000, currency: '₽',
+      sold: 80, total: 100,
+      rating: 4.9, reviews: 12,
+      seller: { name: 'LuxVault', avatar: '🔑' },
+      wishlist: false,
+    },
+    {
+      id: 4, category: 'realty',
+      emoji: '🏛', badge: 'hot', badgeLabel: 'Топ',
+      name: 'Апартаменты «Флоренция»', brand: 'Realty Rose',
+      desc: '42 м² в историческом центре. Вид на канал. Доходность 7.2% годовых.',
+      price: 8400000, currency: '₽',
+      sold: 55, total: 100,
+      rating: 4.7, reviews: 18,
+      seller: { name: 'Realty Rose', avatar: '🏡' },
+      wishlist: false,
+    },
+    {
+      id: 5, category: 'wine',
+      emoji: '🍷', badge: null,
+      name: 'Pétrus 2015', brand: 'Château Pétrus',
+      desc: 'Выдержанное Pomerol. 95 баллов Parker. 6 бутылок ОВК. Хранение в погребе.',
+      price: 960000, currency: '₽',
+      sold: 30, total: 100,
+      rating: 4.9, reviews: 33,
+      seller: { name: 'Cave Club', avatar: '🍾' },
+      wishlist: false,
+    },
+    {
+      id: 6, category: 'art',
+      emoji: '🖼', badge: 'new', badgeLabel: 'Новинка',
+      name: 'Скульптура «Bloom»', brand: 'Studio Blanche',
+      desc: 'Мраморная скульптура, Каррара. Высота 60 см. Тираж 3 экземпляра.',
+      price: 670000, currency: '₽',
+      sold: 20, total: 100,
+      rating: 4.6, reviews: 5,
+      seller: { name: 'Studio B', avatar: '🌸' },
+      wishlist: false,
+    },
+  ];
+
+  let cart = [];
+  let currentFilter = 'all';
+
+  // ── FORMAT ──
+  function fmt(n) {
+    return '₽ ' + n.toLocaleString('ru-RU');
+  }
+
+  // ── RENDER PRODUCTS ──
+  function renderProducts(list) {
+    const grid = document.getElementById('products-grid');
+    document.getElementById('prod-count').textContent = list.length + ' позиций';
+    grid.innerHTML = list.map(p => {
+      const free = p.total - p.sold;
+      const pct = p.sold;
+      const pricePerPct = Math.round(p.price / 100);
+      return `
+      <div class="product-card" id="card-${p.id}">
+        ${p.badge ? `<span class="card-badge ${p.badge}">${p.badgeLabel}</span>` : ''}
+        <div class="card-image" onclick="openModal(${p.id})">
+          <div class="product-emoji">${p.emoji}</div>
+          <div class="card-actions">
+            <button class="action-btn" onclick="event.stopPropagation(); openModal(${p.id})">Подробнее</button>
+            <button class="action-btn primary" onclick="event.stopPropagation(); quickAdd(${p.id})">В корзину</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-category">${p.brand}</span>
+            <span class="card-rating"><span class="stars">★★★★★</span> ${p.rating} (${p.reviews})</span>
+          </div>
+          <h3 class="card-title">${p.name}</h3>
+          <p class="card-desc">${p.desc}</p>
+
+          <div class="price-row">
+            <span class="price-full">${fmt(p.price)}</span>
+            <span class="price-unit">/ 100%</span>
+          </div>
+
+          <!-- FRACTION PANEL -->
+          <div class="fraction-panel">
+            <div class="fraction-header">
+              <span class="fraction-label">Дольное владение</span>
+              <span class="fraction-badge">${free}% свободно</span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="progress-labels">
+              <span><strong>${pct}%</strong> выкуплено</span>
+              <span><strong>${free}%</strong> доступно</span>
+            </div>
+
+            <div class="fraction-input-row">
+              <div class="frac-field">
+                <label>Ваша доля (%)</label>
+                <input type="number" id="frac-${p.id}" min="1" max="${free}" value="10"
+                  oninput="updatePreview(${p.id}, ${pricePerPct})">
+              </div>
+              <div class="frac-field">
+                <label>Тип оплаты</label>
+                <select id="pay-${p.id}">
+                  <option>Полная сумма</option>
+                  <option>Рассрочка 6 мес</option>
+                  <option>Рассрочка 12 мес</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fraction-preview">
+              <div class="preview-item">
+                <span class="val" id="prev-frac-${p.id}">10%</span>
+                <span class="lbl">Ваша доля</span>
+              </div>
+              <div class="preview-divider"></div>
+              <div class="preview-item">
+                <span class="val" id="prev-price-${p.id}">${fmt(pricePerPct*10)}</span>
+                <span class="lbl">К оплате</span>
+              </div>
+              <div class="preview-divider"></div>
+              <div class="preview-item">
+                <span class="val" id="prev-free-${p.id}">${free - 10}%</span>
+                <span class="lbl">Останется</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="add-cart-btn" onclick="addToCart(${p.id})">+ Добавить долю в корзину</button>
+
+          <div class="card-footer">
+            <div class="seller-info">
+              <div class="seller-avatar">${p.seller.avatar}</div>
+              <span class="seller-name">${p.seller.name}</span>
+            </div>
+            <button class="wishlist-btn ${p.wishlist ? 'active' : ''}" id="wish-${p.id}"
+              onclick="toggleWish(${p.id})">♡</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // ── UPDATE PREVIEW ──
+  function updatePreview(id, pricePerPct) {
+    const p = products.find(x => x.id === id);
+    const inp = document.getElementById(`frac-${id}`);
+    let val = parseInt(inp.value) || 1;
+    const free = p.total - p.sold;
+    if (val < 1) val = 1;
+    if (val > free) val = free;
+    inp.value = val;
+    document.getElementById(`prev-frac-${id}`).textContent = val + '%';
+    document.getElementById(`prev-price-${id}`).textContent = fmt(pricePerPct * val);
+    document.getElementById(`prev-free-${id}`).textContent = (free - val) + '%';
+  }
+
+  // ── ADD TO CART ──
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    const fracEl = document.getElementById(`frac-${id}`);
+    const payEl = document.getElementById(`pay-${id}`);
+    const frac = parseInt(fracEl.value) || 10;
+    const price = Math.round(p.price / 100 * frac);
+    cart.push({ id: Date.now(), productId: id, name: p.name, emoji: p.emoji, frac, price, pay: payEl.value });
+    updateCart();
+    showToast(`${p.name} — ${frac}% добавлено`);
+  }
+
+  function quickAdd(id) {
+    addToCart(id);
+  }
+
+  // ── CART UI ──
+  function updateCart() {
+    const count = cart.length;
+    document.getElementById('cart-count').textContent = count;
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    document.getElementById('cart-total').textContent = fmt(total);
+
+    const el = document.getElementById('cart-items');
+    if (cart.length === 0) {
+      el.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🌸</div><p>Корзина пуста</p></div>`;
+      return;
+    }
+    el.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-img">${item.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-fraction">Доля ${item.frac}% · ${item.pay}</div>
+          <div class="cart-item-price">${fmt(item.price)}</div>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    updateCart();
+  }
+
+  function toggleCart() {
+    document.getElementById('cart-overlay').classList.toggle('open');
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('cart-overlay')) toggleCart();
+  }
+
+  // ── WISHLIST ──
+  function toggleWish(id) {
+    const p = products.find(x => x.id === id);
+    p.wishlist = !p.wishlist;
+    const btn = document.getElementById(`wish-${id}`);
+    btn.classList.toggle('active');
+    btn.textContent = p.wishlist ? '♥' : '♡';
+    showToast(p.wishlist ? 'Добавлено в избранное' : 'Удалено из избранного');
+  }
+
+  // ── FILTER ──
+  function filterProducts(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const list = cat === 'all' ? products : products.filter(p => p.category === cat);
+    renderProducts(list);
+  }
+
+  function sortProducts(val) {
+    let list = currentFilter === 'all' ? [...products] : products.filter(p => p.category === currentFilter);
+    if (val === 'price-asc') list.sort((a,b) => a.price - b.price);
+    else if (val === 'price-desc') list.sort((a,b) => b.price - a.price);
+    else if (val === 'available') list.sort((a,b) => (b.total - b.sold) - (a.total - a.sold));
+    renderProducts(list);
+  }
+
+  // ── MODAL ──
+  function openModal(id) {
+    const p = products.find(x => x.id === id);
+    const free = p.total - p.sold;
+    const ppc = Math.round(p.price / 100);
+
+    document.getElementById('modal-img').innerHTML = `<span style="font-size:110px">${p.emoji}</span>`;
+    document.getElementById('modal-info').innerHTML = `
+      <div class="modal-category">${p.brand} · ${p.category.toUpperCase()}</div>
+      <h2 class="modal-title">${p.name}</h2>
+      <p class="modal-desc">${p.desc}</p>
+
+      <div class="price-row">
+        <span class="price-full" style="font-size:36px">${fmt(p.price)}</span>
+        <span class="price-unit">полная стоимость</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="val">${p.sold}%</span>
+          <span class="lbl">Продано</span>
+        </div>
+        <div class="stat-box">
+          <span class="val">${free}%</span>
+          <span class="lbl">Свободно</span>
+        </div>
+        <div class="stat-box">
+          <span class="val">${p.reviews}</span>
+          <span class="lbl">Отзывов</span>
+        </div>
+      </div>
+
+      <div class="fraction-panel">
+        <div class="fraction-header">
+          <span class="fraction-label">Купить долю</span>
+          <span class="fraction-badge">до ${free}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${p.sold}%"></div>
+        </div>
+        <div class="progress-labels">
+          <span><strong>${p.sold}%</strong> выкуплено</span>
+          <span><strong>${free}%</strong> доступно</span>
+        </div>
+        <div class="fraction-input-row">
+          <div class="frac-field">
+            <label>Доля (%)</label>
+            <input type="number" id="m-frac-${id}" min="1" max="${free}" value="10"
+              oninput="updateModalPreview(${id}, ${ppc})">
+          </div>
+          <div class="frac-field">
+            <label>Оплата</label>
+            <select id="m-pay-${id}">
+              <option>Полная сумма</option>
+              <option>Рассрочка 6 мес</option>
+              <option>Рассрочка 12 мес</option>
+            </select>
+          </div>
+        </div>
+        <div class="fraction-preview">
+          <div class="preview-item">
+            <span class="val" id="m-prev-f-${id}">10%</span>
+            <span class="lbl">Доля</span>
+          </div>
+          <div class="preview-divider"></div>
+          <div class="preview-item">
+            <span class="val" id="m-prev-p-${id}">${fmt(ppc*10)}</span>
+            <span class="lbl">К оплате</span>
+          </div>
+          <div class="preview-divider"></div>
+          <div class="preview-item">
+            <span class="val" id="m-prev-r-${id}">${free-10}%</span>
+            <span class="lbl">Останется</span>
+          </div>
+        </div>
+      </div>
+      <button class="add-cart-btn" onclick="addFromModal(${id})">+ Добавить в корзину</button>
+    `;
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  function updateModalPreview(id, ppc) {
+    const p = products.find(x => x.id === id);
+    const free = p.total - p.sold;
+    const inp = document.getElementById(`m-frac-${id}`);
+    let val = parseInt(inp.value) || 1;
+    if (val < 1) val = 1;
+    if (val > free) val = free;
+    inp.value = val;
+    document.getElementById(`m-prev-f-${id}`).textContent = val + '%';
+    document.getElementById(`m-prev-p-${id}`).textContent = fmt(ppc * val);
+    document.getElementById(`m-prev-r-${id}`).textContent = (free - val) + '%';
+  }
+
+  function addFromModal(id) {
+    const p = products.find(x => x.id === id);
+    const fracEl = document.getElementById(`m-frac-${id}`);
+    const payEl = document.getElementById(`m-pay-${id}`);
+    const frac = parseInt(fracEl.value) || 10;
+    const price = Math.round(p.price / 100 * frac);
+    cart.push({ id: Date.now(), productId: id, name: p.name, emoji: p.emoji, frac, price, pay: payEl.value });
+    updateCart();
+    closeModal();
+    showToast(`${p.name} — ${frac}% добавлено`);
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+  function handleModalClick(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  }
+
+  // ── TOAST ──
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // ── CHECKOUT ──
+  function checkout() {
+    if (cart.length === 0) { showToast('Корзина пуста'); return; }
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    cart = [];
+    updateCart();
+    toggleCart();
+    showToast(`Заказ оформлен на ${fmt(total)} ✓`);
+  }
+
+  // ── INIT ──
+  renderProducts(products);
+</script>
+</body>
+</html>
